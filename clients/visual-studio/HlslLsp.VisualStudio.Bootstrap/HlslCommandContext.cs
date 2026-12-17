@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
@@ -12,22 +13,31 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class HlslCommandContextModel
 {
+    [JsonPropertyName("memoryLayoutAvailable")]
     public bool MemoryLayoutAvailable { get; set; }
 
+    [JsonPropertyName("memoryLayoutTarget")]
     public string MemoryLayoutTarget { get; set; }
 
+    [JsonPropertyName("macroExpansionAvailable")]
     public bool MacroExpansionAvailable { get; set; }
 
+    [JsonPropertyName("macroName")]
     public string MacroName { get; set; }
 
+    [JsonPropertyName("callHierarchyAvailable")]
     public bool CallHierarchyAvailable { get; set; }
 
+    [JsonPropertyName("callableName")]
     public string CallableName { get; set; }
 
+    [JsonPropertyName("entryPointDataFlowAvailable")]
     public bool EntryPointDataFlowAvailable { get; set; }
 
+    [JsonPropertyName("computeVisualizationAvailable")]
     public bool ComputeVisualizationAvailable { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public string EntryPoint { get; set; }
 }
 

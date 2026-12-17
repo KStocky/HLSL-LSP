@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,37 +10,51 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class EffectiveContextOriginModel
 {
+    [JsonPropertyName("label")]
     public string Label { get; set; }
 
+    [JsonPropertyName("setting")]
     public string Setting { get; set; }
 
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 }
 
 public sealed class EffectiveContextOriginsModel
 {
+    [JsonPropertyName("variant")]
     public EffectiveContextOriginModel Variant { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public EffectiveContextOriginModel EntryPoint { get; set; }
 
+    [JsonPropertyName("targetProfile")]
     public EffectiveContextOriginModel TargetProfile { get; set; }
 }
 
 public sealed class EffectiveShaderContextModel
 {
+    [JsonPropertyName("compilerBackend")]
     public string CompilerBackend { get; set; } = "dxc";
+    [JsonPropertyName("documentUri")]
     public string DocumentUri { get; set; }
 
+    [JsonPropertyName("file")]
     public string File { get; set; }
 
+    [JsonPropertyName("configurationUri")]
     public string ConfigurationUri { get; set; }
 
+    [JsonPropertyName("activeVariant")]
     public string ActiveVariant { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public string EntryPoint { get; set; }
 
+    [JsonPropertyName("targetProfile")]
     public string TargetProfile { get; set; }
 
+    [JsonPropertyName("origins")]
     public EffectiveContextOriginsModel Origins { get; set; } =
         new EffectiveContextOriginsModel();
 }

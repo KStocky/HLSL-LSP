@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
@@ -14,18 +15,25 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 // CompilationInfoModel.cs) rather than a second bespoke range shape.
 public sealed class CallHierarchyItemModel
 {
+    [JsonPropertyName("context")]
     public EffectiveShaderContextModel Context { get; set; }
 
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("kind")]
     public long Kind { get; set; }
 
+    [JsonPropertyName("detail")]
     public string Detail { get; set; }
 
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 
+    [JsonPropertyName("range")]
     public CompilationSourceRangeModel Range { get; set; }
 
+    [JsonPropertyName("selectionRange")]
     public CompilationSourceRangeModel SelectionRange { get; set; }
 
     // Server-owned, opaque identity envelope (see docs/call-hierarchy.md,
@@ -37,19 +45,23 @@ public sealed class CallHierarchyItemModel
     // and is kept as a raw JToken rather than a bespoke typed shape, the
     // same way PreprocessorSettingModel.Value keeps an opaque/variable JSON
     // shape as JToken.
+    [JsonPropertyName("data")]
     public JToken Data { get; set; }
 }
 
 public sealed class ReachableFunctionModel
 {
+    [JsonPropertyName("function")]
     public CallHierarchyItemModel Function { get; set; }
 
     // Shortest call-graph distance from the entry point; 0 is the entry
     // point itself.
+    [JsonPropertyName("depth")]
     public long Depth { get; set; }
 
     // True when this function is (transitively) part of a call cycle
     // reachable from the entry point, including direct self-recursion.
+    [JsonPropertyName("recursive")]
     public bool Recursive { get; set; }
 }
 
@@ -59,14 +71,19 @@ public sealed class ReachableFunctionModel
 // docs/call-hierarchy.md, "unusedDeclarations").
 public sealed class UnusedDeclarationModel
 {
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("kind")]
     public long Kind { get; set; }
 
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 
+    [JsonPropertyName("range")]
     public CompilationSourceRangeModel Range { get; set; }
 
+    [JsonPropertyName("selectionRange")]
     public CompilationSourceRangeModel SelectionRange { get; set; }
 }
 
@@ -75,24 +92,31 @@ public sealed class UnusedDeclarationModel
 // docs/call-hierarchy.md, "globalAccesses").
 public sealed class GlobalAccessModel
 {
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("kind")]
     public long Kind { get; set; }
 
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 
+    [JsonPropertyName("range")]
     public CompilationSourceRangeModel Range { get; set; }
 
+    [JsonPropertyName("selectionRange")]
     public CompilationSourceRangeModel SelectionRange { get; set; }
 
     // Disambiguates fields with the same short name across different
     // cbuffers/structs.
+    [JsonPropertyName("qualifiedName")]
     public string QualifiedName { get; set; }
 
     // "read", "write", or "readWrite". See docs/call-hierarchy.md,
     // "Conservative read/write classification": whenever DXC's cursor tree
     // does not prove an access is read-only or write-only, it is reported
     // as "readWrite" rather than guessed narrower.
+    [JsonPropertyName("access")]
     public string Access { get; set; }
 }
 
@@ -101,27 +125,33 @@ public sealed class GlobalAccessModel
 // client-side from a name or position that DXC did not itself report.
 public sealed class EntryPointDataFlowModel
 {
+    [JsonPropertyName("context")]
     public EffectiveShaderContextModel Context { get; set; }
 
     // False when no entry point is configured, or a configured entry point
     // name does not resolve to any function definition in the current
     // unsaved snapshot; every list below is then empty and Explanation is a
     // human-readable reason suitable for direct display.
+    [JsonPropertyName("found")]
     public bool Found { get; set; }
 
+    [JsonPropertyName("explanation")]
     public string Explanation { get; set; }
 
     // Null exactly when Found is false.
+    [JsonPropertyName("entryPoint")]
     public CallHierarchyItemModel EntryPoint { get; set; }
 
     // Every function transitively reachable from the entry point, including
     // the entry point itself at depth 0, ordered by ascending depth then
     // source location (server-ordered; not re-sorted by this client).
+    [JsonPropertyName("reachableFunctions")]
     public IReadOnlyList<ReachableFunctionModel> ReachableFunctions { get; set; } =
         Array.Empty<ReachableFunctionModel>();
 
     // Every function definition in the translation unit not present in
     // ReachableFunctions -- dead code for the active entry point/variant.
+    [JsonPropertyName("unreachableFunctions")]
     public IReadOnlyList<CallHierarchyItemModel> UnreachableFunctions { get; set; } =
         Array.Empty<CallHierarchyItemModel>();
 
@@ -129,9 +159,11 @@ public sealed class EntryPointDataFlowModel
     // DXC reports zero references to anywhere in the current snapshot; a
     // compiler-verifiable, entry-point-independent signal distinct from
     // UnreachableFunctions.
+    [JsonPropertyName("unusedDeclarations")]
     public IReadOnlyList<UnusedDeclarationModel> UnusedDeclarations { get; set; } =
         Array.Empty<UnusedDeclarationModel>();
 
+    [JsonPropertyName("globalAccesses")]
     public IReadOnlyList<GlobalAccessModel> GlobalAccesses { get; set; } =
         Array.Empty<GlobalAccessModel>();
 
@@ -142,6 +174,7 @@ public sealed class EntryPointDataFlowModel
     // parts of the response, so rendering must read the specific flag for
     // each section rather than blaming this aggregate on any one of them
     // (see docs/call-hierarchy.md, "truncated").
+    [JsonPropertyName("truncated")]
     public bool Truncated { get; set; }
 
     // True when the reachability traversal itself hit the function-visit
@@ -149,6 +182,7 @@ public sealed class EntryPointDataFlowModel
     // GlobalAccesses are then a conservative subset of the true sets, and
     // UnreachableFunctions is left completely empty by the server (an
     // unvisited function is never reported as dead code).
+    [JsonPropertyName("functionsVisitedTruncated")]
     public bool FunctionsVisitedTruncated { get; set; }
 
     // True when collecting the translation unit's top-level callable
@@ -162,20 +196,24 @@ public sealed class EntryPointDataFlowModel
     // a definition that was never collected cannot be told apart from one
     // that was collected and found reachable. Entry point resolution still
     // uses whatever definitions were collected before the budget was hit.
+    [JsonPropertyName("definitionsTruncated")]
     public bool DefinitionsTruncated { get; set; }
 
     // True when the global/resource access scan hit its own budget and
     // stopped retaining further distinct accesses, independent of whether
     // the reachability traversal itself completed. GlobalAccesses is then a
     // conservative subset of the true set.
+    [JsonPropertyName("globalAccessesTruncated")]
     public bool GlobalAccessesTruncated { get; set; }
 
     // True when the unused-top-level-declaration scan hit its own budget
     // and stopped issuing further reference lookups, independent of the
     // other two flags. UnusedDeclarations is then a conservative subset of
     // the true set (never a false "unused" claim).
+    [JsonPropertyName("unusedDeclarationsTruncated")]
     public bool UnusedDeclarationsTruncated { get; set; }
 
+    [JsonPropertyName("functionsVisited")]
     public long FunctionsVisited { get; set; }
 }
 

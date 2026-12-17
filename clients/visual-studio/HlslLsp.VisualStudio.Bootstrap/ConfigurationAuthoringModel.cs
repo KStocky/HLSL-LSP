@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -42,21 +43,28 @@ public sealed class ConfigurationExistingModel
 
 public sealed class ConfigurationSelectionModel
 {
+    [JsonPropertyName("relativePath")]
     public string RelativePath { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public string EntryPoint { get; set; }
 
+    [JsonPropertyName("targetProfile")]
     public string TargetProfile { get; set; }
 }
 
 public class ConfigurationAuthoringModel
 {
+    [JsonPropertyName("protocolVersion")]
     public int ProtocolVersion { get; set; }
 
+    [JsonPropertyName("configuration")]
     public ConfigurationFileModel Configuration { get; set; }
 
+    [JsonPropertyName("discovery")]
     public ConfigurationDiscoveryModel Discovery { get; set; }
 
+    [JsonPropertyName("preview")]
     public ConfigurationPreviewModel Preview { get; set; }
 }
 
@@ -66,103 +74,140 @@ public sealed class ConfigurationAuthoringResultModel : ConfigurationAuthoringMo
 
 public sealed class ConfigurationFileModel
 {
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 
+    [JsonPropertyName("exists")]
     public bool Exists { get; set; }
 
+    [JsonPropertyName("expectedContentVersion")]
     public long? ExpectedContentVersion { get; set; }
 
+    [JsonPropertyName("expectedContentHash")]
     public string ExpectedContentHash { get; set; }
 }
 
 public sealed class ConfigurationDiscoveryModel
 {
+    [JsonPropertyName("files")]
     public IReadOnlyList<ConfigurationDiscoveryFileModel> Files { get; set; } =
         Array.Empty<ConfigurationDiscoveryFileModel>();
 
+    [JsonPropertyName("nestedConfigurations")]
     public IReadOnlyList<string> NestedConfigurations { get; set; } =
         Array.Empty<string>();
 
+    [JsonPropertyName("directoriesVisited")]
     public int DirectoriesVisited { get; set; }
 
+    [JsonPropertyName("compilerProbes")]
     public int CompilerProbes { get; set; }
 
+    [JsonPropertyName("truncated")]
     public bool Truncated { get; set; }
 
+    [JsonPropertyName("truncationReason")]
     public string TruncationReason { get; set; }
 
+    [JsonPropertyName("limits")]
     public ConfigurationDiscoveryLimitsModel Limits { get; set; }
 }
 
 public sealed class ConfigurationDiscoveryLimitsModel
 {
+    [JsonPropertyName("maxDirectories")]
     public int MaxDirectories { get; set; }
 
+    [JsonPropertyName("maxFiles")]
     public int MaxFiles { get; set; }
 
+    [JsonPropertyName("maxFileSize")]
     public int MaxFileSize { get; set; }
 
+    [JsonPropertyName("maxEntryPointsPerFile")]
     public int MaxEntryPointsPerFile { get; set; }
 
+    [JsonPropertyName("maxCompilerProbes")]
     public int MaxCompilerProbes { get; set; }
 }
 
 public sealed class ConfigurationDiscoveryFileModel
 {
+    [JsonPropertyName("uri")]
     public string Uri { get; set; }
 
+    [JsonPropertyName("relativePath")]
     public string RelativePath { get; set; }
 
+    [JsonPropertyName("size")]
     public long Size { get; set; }
 
+    [JsonPropertyName("entryPoints")]
     public IReadOnlyList<ConfigurationEntryPointModel> EntryPoints { get; set; } =
         Array.Empty<ConfigurationEntryPointModel>();
 
+    [JsonPropertyName("truncated")]
     public bool Truncated { get; set; }
 
+    [JsonPropertyName("analysisError")]
     public string AnalysisError { get; set; }
 }
 
 public sealed class ConfigurationEntryPointModel
 {
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("location")]
     public ConfigurationLocationModel Location { get; set; }
 
+    [JsonPropertyName("targetProfiles")]
     public IReadOnlyList<string> TargetProfiles { get; set; } = Array.Empty<string>();
 
+    [JsonPropertyName("state")]
     public string State { get; set; }
 
+    [JsonPropertyName("explanation")]
     public string Explanation { get; set; }
 }
 
 public sealed class ConfigurationLocationModel
 {
+    [JsonPropertyName("line")]
     public int Line { get; set; }
 
+    [JsonPropertyName("character")]
     public int Character { get; set; }
 }
 
 public sealed class ConfigurationPreviewModel
 {
+    [JsonPropertyName("content")]
     public string Content { get; set; }
 
+    [JsonPropertyName("contentHash")]
     public string ContentHash { get; set; }
 
+    [JsonPropertyName("valid")]
     public bool Valid { get; set; }
 
+    [JsonPropertyName("changed")]
     public bool Changed { get; set; }
 
+    [JsonPropertyName("errors")]
     public IReadOnlyList<ConfigurationValidationErrorModel> Errors { get; set; } =
         Array.Empty<ConfigurationValidationErrorModel>();
 }
 
 public sealed class ConfigurationValidationErrorModel
 {
+    [JsonPropertyName("code")]
     public string Code { get; set; }
 
+    [JsonPropertyName("field")]
     public string Field { get; set; }
 
+    [JsonPropertyName("message")]
     public string Message { get; set; }
 }
 

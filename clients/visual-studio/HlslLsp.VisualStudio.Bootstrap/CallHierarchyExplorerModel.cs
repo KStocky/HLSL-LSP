@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -38,8 +39,10 @@ internal static class CallHierarchyRootRefreshPolicy
 // it is the exact same wire shape.
 public sealed class CallHierarchyIncomingCallModel
 {
+    [JsonPropertyName("from")]
     public CallHierarchyItemModel From { get; set; }
 
+    [JsonPropertyName("fromRanges")]
     public IReadOnlyList<CompilationSourceRangeModel> FromRanges { get; set; } =
         Array.Empty<CompilationSourceRangeModel>();
 }
@@ -50,8 +53,10 @@ public sealed class CallHierarchyIncomingCallModel
 // LSP spec itself for both incoming and outgoing calls.
 public sealed class CallHierarchyOutgoingCallModel
 {
+    [JsonPropertyName("to")]
     public CallHierarchyItemModel To { get; set; }
 
+    [JsonPropertyName("fromRanges")]
     public IReadOnlyList<CompilationSourceRangeModel> FromRanges { get; set; } =
         Array.Empty<CompilationSourceRangeModel>();
 }

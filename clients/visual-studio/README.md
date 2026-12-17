@@ -338,6 +338,13 @@ settings manager/reader contracts, failed initialization and subscription
 cleanup, nested navigation scopes, overload selection inside function bodies,
 and transitions between extension-owned and foreign dropdown bars.
 
+Custom protocol responses and notifications must give their properties explicit
+camel-case `JsonPropertyName` mappings, including nested models. Supported VS
+hosts use either Newtonsoft.Json or System.Text.Json; do not rely on the
+former's case-insensitive matching or mutate the host-owned serializer options.
+The protocol regressions exercise both formatters, with read-only
+System.Text.Json options on the RPC connections.
+
 ### IDE validation checklist
 
 The automated tests do not replace testing inside Visual Studio. Before
