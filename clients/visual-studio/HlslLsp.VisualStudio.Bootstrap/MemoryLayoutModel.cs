@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -7,54 +8,76 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class MemoryLayoutModel
 {
+    [JsonPropertyName("context")]
     public EffectiveShaderContextModel Context { get; set; }
 
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("type")]
     public string Type { get; set; }
 
+    [JsonPropertyName("mode")]
     public string Mode { get; set; }
 
+    [JsonPropertyName("size")]
     public long Size { get; set; }
 
+    [JsonPropertyName("allocationSize")]
     public long AllocationSize { get; set; }
 
+    [JsonPropertyName("alignment")]
     public long Alignment { get; set; }
 
+    [JsonPropertyName("members")]
     public IReadOnlyList<MemoryLayoutMemberModel> Members { get; set; } =
         Array.Empty<MemoryLayoutMemberModel>();
 
+    [JsonPropertyName("diagnostics")]
     public IReadOnlyList<string> Diagnostics { get; set; } =
         Array.Empty<string>();
 }
 
 public sealed class MemoryLayoutMemberModel
 {
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("type")]
     public string Type { get; set; }
 
+    [JsonPropertyName("kind")]
     public string Kind { get; set; }
 
+    [JsonPropertyName("offset")]
     public long Offset { get; set; }
 
+    [JsonPropertyName("size")]
     public long Size { get; set; }
 
+    [JsonPropertyName("allocationSize")]
     public long AllocationSize { get; set; }
 
+    [JsonPropertyName("alignment")]
     public long Alignment { get; set; }
 
+    [JsonPropertyName("paddingBefore")]
     public long PaddingBefore { get; set; }
 
+    [JsonPropertyName("arrayStride")]
     public long? ArrayStride { get; set; }
 
+    [JsonPropertyName("arrayDimensions")]
     public IReadOnlyList<long> ArrayDimensions { get; set; } =
         Array.Empty<long>();
 
+    [JsonPropertyName("matrixStride")]
     public long? MatrixStride { get; set; }
 
+    [JsonPropertyName("rowMajor")]
     public bool? RowMajor { get; set; }
 
+    [JsonPropertyName("members")]
     public IReadOnlyList<MemoryLayoutMemberModel> Members { get; set; } =
         Array.Empty<MemoryLayoutMemberModel>();
 }

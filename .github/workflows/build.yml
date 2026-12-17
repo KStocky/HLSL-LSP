@@ -39,6 +39,8 @@ jobs:
   build-and-test:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
+    env:
+      LLVM_VERSION: 22.1.8
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +62,37 @@ jobs:
       - name: Check out HLSL-LSP
         uses: actions/checkout@v5
 
+      - name: Set up pinned LLVM for clang-cl
+        if: matrix.compiler == 'clang-cl'
+        shell: pwsh
+        run: |
+          $package = "clang+llvm-$env:LLVM_VERSION-x86_64-pc-windows-msvc"
+          $archive = Join-Path $env:RUNNER_TEMP "$package.tar.xz"
+          $llvm = Join-Path $env:RUNNER_TEMP "llvm-$env:LLVM_VERSION"
+          curl.exe --fail --location --retry 3 `
+            --output "$archive" `
+            "https://github.com/llvm/llvm-project/releases/download/llvmorg-$env:LLVM_VERSION/$package.tar.xz"
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          $expected = 'd96c2cc1736f4eb7fa43cb9bbdf56d93551a9ae0a9aadb9c99c3c3b2b712a234'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw 'LLVM archive checksum mismatch'
+          }
+          New-Item -ItemType Directory -Path $llvm -Force | Out-Null
+          & "$env:WINDIR\System32\tar.exe" -xf $archive -C $llvm --strip-components=1
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          $version = & "$llvm\bin\clang-cl.exe" --version
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+          if ($version[0] -notmatch "^clang version $([regex]::Escape($env:LLVM_VERSION)) ") {
+            throw "Unexpected clang-cl version: $version"
+          }
+          $version
+
       - name: Build and test on Windows
         if: runner.os == 'Windows'
         shell: pwsh
@@ -75,7 +108,7 @@ jobs:
           $compiler = if ('${{ matrix.compiler }}' -eq 'msvc') {
             'cl.exe'
           } else {
-            'clang-cl.exe'
+            Join-Path $env:RUNNER_TEMP "llvm-$env:LLVM_VERSION\bin\clang-cl.exe"
           }
           cmake -S . -B out/build/ci -G Ninja `
             -DCMAKE_BUILD_TYPE=${{ matrix.build-type }} `

@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -21,16 +22,22 @@ public enum HlslLifecycleState
 
 public sealed class HlslDxcRuntimeModel
 {
+    [JsonPropertyName("source")]
     public string Source { get; set; }
 
+    [JsonPropertyName("directory")]
     public string Directory { get; set; }
 
+    [JsonPropertyName("libraryPath")]
     public string LibraryPath { get; set; }
 
+    [JsonPropertyName("version")]
     public string Version { get; set; }
 
+    [JsonPropertyName("requiresRestart")]
     public bool RequiresRestart { get; set; }
 
+    [JsonPropertyName("error")]
     public string Error { get; set; }
 }
 

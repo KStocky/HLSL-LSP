@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -6,12 +7,16 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class MacroExpansionModel
 {
+    [JsonPropertyName("context")]
     public EffectiveShaderContextModel Context { get; set; }
 
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("invocation")]
     public string Invocation { get; set; }
 
+    [JsonPropertyName("expansion")]
     public string Expansion { get; set; }
 }
 

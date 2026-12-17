@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.LanguageServer.Client;
@@ -1335,18 +1336,22 @@ internal sealed class HlslLanguageClient :
 
     public sealed class RuntimeRestartParams
     {
+        [JsonPropertyName("directory")]
         public string Directory { get; set; }
 
+        [JsonPropertyName("reason")]
         public string Reason { get; set; }
     }
 
     public sealed class ActiveVariantChangedParams
     {
+        [JsonPropertyName("variant")]
         public string Variant { get; set; }
     }
 
     public sealed class ConfigurationChangedParams
     {
+        [JsonPropertyName("uris")]
         public string[] Uris { get; set; }
     }
 

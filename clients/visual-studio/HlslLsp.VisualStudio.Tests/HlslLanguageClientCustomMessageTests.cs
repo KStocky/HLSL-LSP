@@ -40,6 +40,21 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
         return completed == signal;
     }
 
+    private JsonRpc CreateClientRpc(object target, bool systemTextJson)
+    {
+        IJsonRpcMessageFormatter formatter = systemTextJson
+            ? new SystemTextJsonFormatter()
+            : new JsonMessageFormatter();
+        var clientRpc = new JsonRpc(
+            new HeaderDelimitedMessageHandler(clientStream, clientStream, formatter),
+            target);
+        if (formatter is SystemTextJsonFormatter systemFormatter)
+        {
+            systemFormatter.JsonSerializerOptions.MakeReadOnly(populateMissingResolver: true);
+        }
+        return clientRpc;
+    }
+
     [Fact]
     public async Task ClientDocumentSymbolsRequestPreservesHierarchy()
     {
@@ -110,8 +125,11 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
         Assert.Null(cleared["hlsl"]?["fxcRuntimePath"]);
     }
 
-    [Fact]
-    public async Task ServerActiveVariantChangedNotification_UpdatesClientStateAndInvokesCallback()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ServerActiveVariantChangedNotification_UpdatesClientStateAndInvokesCallback(
+        bool systemTextJson)
     {
         string observedVariant = null;
         var callbackInvoked = new TaskCompletionSource<bool>();
@@ -128,7 +146,7 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
             });
 
         using var serverRpc = new JsonRpc(serverStream);
-        using var clientRpc = new JsonRpc(clientStream, clientStream, client.CustomMessageTarget);
+        using var clientRpc = CreateClientRpc(client.CustomMessageTarget, systemTextJson);
         serverRpc.StartListening();
         clientRpc.StartListening();
         await client.AttachForCustomMessageAsync(clientRpc);
@@ -142,8 +160,11 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
         Assert.Equal("Alpha", client.ActiveVariant);
     }
 
-    [Fact]
-    public async Task ServerActiveVariantChangedNotification_NullVariantClearsClientState()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ServerActiveVariantChangedNotification_NullVariantClearsClientState(
+        bool systemTextJson)
     {
         string observedVariant = "not-called";
         var callbackInvoked = new TaskCompletionSource<bool>();
@@ -160,7 +181,7 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
             });
 
         using var serverRpc = new JsonRpc(serverStream);
-        using var clientRpc = new JsonRpc(clientStream, clientStream, client.CustomMessageTarget);
+        using var clientRpc = CreateClientRpc(client.CustomMessageTarget, systemTextJson);
         serverRpc.StartListening();
         clientRpc.StartListening();
         await client.AttachForCustomMessageAsync(clientRpc);
@@ -257,8 +278,11 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
         Assert.Equal("helper", result.CallableName);
     }
 
-    [Fact]
-    public async Task ServerDxcRuntimeRestartRequiredNotification_InvokesCallback()
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task ServerDxcRuntimeRestartRequiredNotification_InvokesCallback(
+        bool systemTextJson)
     {
         // Regression coverage for the pre-existing notification that
         // hlsl/activeVariantChanged now reuses the same dispatch pattern from.
@@ -279,7 +303,7 @@ public sealed class HlslLanguageClientCustomMessageTests : IDisposable
             _ => Task.CompletedTask);
 
         using var serverRpc = new JsonRpc(serverStream);
-        using var clientRpc = new JsonRpc(clientStream, clientStream, client.CustomMessageTarget);
+        using var clientRpc = CreateClientRpc(client.CustomMessageTarget, systemTextJson);
         serverRpc.StartListening();
         clientRpc.StartListening();
         await client.AttachForCustomMessageAsync(clientRpc);

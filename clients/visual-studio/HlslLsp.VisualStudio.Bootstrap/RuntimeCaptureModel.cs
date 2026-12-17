@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -9,90 +10,123 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class RuntimeCaptureStartModel
 {
+    [JsonPropertyName("protocolVersion")]
     public int ProtocolVersion { get; set; }
 
+    [JsonPropertyName("sessionId")]
     public string SessionId { get; set; }
 
+    [JsonPropertyName("endpoint")]
     public string Endpoint { get; set; }
 
+    [JsonPropertyName("token")]
     public string Token { get; set; }
 }
 
 public class RuntimeCaptureStatusModel
 {
+    [JsonPropertyName("protocolVersion")]
     public int ProtocolVersion { get; set; }
 
+    [JsonPropertyName("sessionId")]
     public string SessionId { get; set; }
 
+    [JsonPropertyName("active")]
     public bool Active { get; set; }
 
+    [JsonPropertyName("accepted")]
     public long Accepted { get; set; }
 
+    [JsonPropertyName("rejected")]
     public long Rejected { get; set; }
 
+    [JsonPropertyName("overflow")]
     public long Overflow { get; set; }
 }
 
 public sealed class RuntimeCaptureSnapshotModel : RuntimeCaptureStatusModel
 {
+    [JsonPropertyName("entries")]
     public IReadOnlyList<RuntimeCaptureEntryModel> Entries { get; set; } =
         Array.Empty<RuntimeCaptureEntryModel>();
 }
 
 public sealed class RuntimeCaptureEntryModel
 {
+    [JsonPropertyName("id")]
     public string Id { get; set; }
 
+    [JsonPropertyName("invocation")]
     public RuntimeCaptureInvocationModel Invocation { get; set; }
 
+    [JsonPropertyName("count")]
     public long Count { get; set; }
 
+    [JsonPropertyName("review")]
     public RuntimeCaptureReviewModel Review { get; set; }
 }
 
 public sealed class RuntimeCaptureInvocationModel
 {
+    [JsonPropertyName("source")]
     public string Source { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public string EntryPoint { get; set; }
 
+    [JsonPropertyName("targetProfile")]
     public string TargetProfile { get; set; }
 
+    [JsonPropertyName("languageVersion")]
     public string LanguageVersion { get; set; }
 
+    [JsonPropertyName("defines")]
     public IReadOnlyList<IReadOnlyList<string>> Defines { get; set; } =
         Array.Empty<IReadOnlyList<string>>();
 
+    [JsonPropertyName("includeDirectories")]
     public IReadOnlyList<string> IncludeDirectories { get; set; } =
         Array.Empty<string>();
 
+    [JsonPropertyName("virtualMappings")]
     public IReadOnlyList<IReadOnlyList<string>> VirtualMappings { get; set; } =
         Array.Empty<IReadOnlyList<string>>();
 
+    [JsonPropertyName("arguments")]
     public IReadOnlyList<string> Arguments { get; set; } =
         Array.Empty<string>();
 
+    [JsonPropertyName("outputMode")]
     public string OutputMode { get; set; }
 
+    [JsonPropertyName("pipeline")]
     public string Pipeline { get; set; }
 
+    [JsonPropertyName("stage")]
     public string Stage { get; set; }
 }
 
 public sealed class RuntimeCaptureReviewModel
 {
+    [JsonPropertyName("eligible")]
     public bool Eligible { get; set; }
 
+    [JsonPropertyName("requiresConfirmation")]
     public bool RequiresConfirmation { get; set; }
 
+    [JsonPropertyName("selection")]
     public ConfigurationSelectionModel Selection { get; set; }
 
+    [JsonPropertyName("settings")]
     public JObject Settings { get; set; }
 
+    [JsonPropertyName("fileGroup")]
     public JObject FileGroup { get; set; }
 
+    [JsonPropertyName("warningCodes")]
     public IReadOnlyList<string> WarningCodes { get; set; } = Array.Empty<string>();
 
+    [JsonPropertyName("warnings")]
     public IReadOnlyList<string> Warnings { get; set; } = Array.Empty<string>();
 }
 
@@ -114,8 +148,10 @@ public sealed class RuntimeCapturePipelineModel
 
 public sealed class RuntimeCapturePreviewModel : ConfigurationAuthoringModel
 {
+    [JsonPropertyName("sessionId")]
     public string SessionId { get; set; }
 
+    [JsonPropertyName("selectedEntryIds")]
     public IReadOnlyList<string> SelectedEntryIds { get; set; } =
         Array.Empty<string>();
 }

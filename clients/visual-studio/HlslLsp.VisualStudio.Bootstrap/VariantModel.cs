@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -8,14 +9,19 @@ namespace HlslLsp.VisualStudio.Bootstrap;
 
 public sealed class VariantModel
 {
+    [JsonPropertyName("name")]
     public string Name { get; set; }
 
+    [JsonPropertyName("description")]
     public string Description { get; set; }
 
+    [JsonPropertyName("default")]
     public bool Default { get; set; }
 
+    [JsonPropertyName("applicable")]
     public bool Applicable { get; set; }
 
+    [JsonPropertyName("entryPoint")]
     public string EntryPoint { get; set; }
 }
 
@@ -57,8 +63,10 @@ internal static class VariantSelection
 
 public sealed class VariantListModel
 {
+    [JsonPropertyName("activeVariant")]
     public string ActiveVariant { get; set; }
 
+    [JsonPropertyName("variants")]
     public IReadOnlyList<VariantModel> Variants { get; set; } =
         Array.Empty<VariantModel>();
 }
